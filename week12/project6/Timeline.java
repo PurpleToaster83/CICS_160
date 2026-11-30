@@ -28,4 +28,8 @@ public class Timeline {
     public void setEnd(Event newEnd) {
         this.end = newEnd;
     }
+
+    public String toString() {
+        return "";
+    }
 }
