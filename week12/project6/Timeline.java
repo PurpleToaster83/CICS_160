@@ -30,6 +30,26 @@ public class Timeline {
     }
 
     public String toString() {
-        return "";
+        String str = "";
+        Event tmp = start;
+
+        while (tmp != null) {
+            str += tmp.getNext().toString() + " → ";
+            tmp = tmp.getNext();
+        }
+        str += "end";
+        return str;
+    }
+
+    public String backwardToString() {
+        String str = "";
+        Event tmp = end;
+
+        while (tmp != null) {
+            str = tmp.getPrevious().toString() + " → " + str + " ";
+            tmp = tmp.getPrevious();
+        }
+        str = start + str;
+        return str;
     }
 }
