@@ -59,7 +59,7 @@ public class Timeline {
     }
 
     public void add(Event target, boolean front) {
-        if(target == null || target.getPrevious() == null || target.getNext() == null) {
+        if(target == null || target.getPrevious() != null || target.getNext() != null) {
             throw new IllegalArgumentException();
         }
 

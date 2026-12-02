@@ -45,7 +45,8 @@ public class Event implements Comparable<Event> {
     }
 
     public String toString() {
-        return "[" + date.substring(0, 4) + "-" + date.substring(4, 6) + "-" + date.substring(6) + "]";
+        // need to be smarter about to string for if 2 for the month number
+        return "[" + date.substring(0, 4) + "-" + date.substring(5, 7) + "-" + date.substring(8) + "]";
     }
 
     public String getDate() {

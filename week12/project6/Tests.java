@@ -1,7 +1,7 @@
 public class Tests {
     public static void main(String[] args) {
-        Event start = new Event("2026-12-02");
-        Event end = new Event("2026-12-01");
+        Event start = new Event("2026-12-2");
+        Event end = new Event("2026-12-1");
         start.setPrevious(null);
         start.setNext(end);
         end.setPrevious(start);
@@ -12,12 +12,10 @@ public class Tests {
         timeline.setEnd(end);
 
 
-        // for(int i = 0; i <= 5; i++) {
-        Event add = new Event("2026-" + (int)(Math.random() * 13) + "-" + (int)(Math.random() * 31));
-        add.setPrevious(start);
-        add.setNext(start.getNext());
-        timeline.add(add);
-        // }
+        for(int i = 0; i <= 5; i++) {
+            Event add = new Event("2026-" + (int)(Math.random() * 13) + "-" + (int)(Math.random() * 31));
+            timeline.add(add);
+        }
 
         System.out.println(timeline);
 
