@@ -33,8 +33,9 @@ public class Timeline {
         String str = "";
         Event tmp = start;
 
+        str += "start → ";
         while (tmp != null) {
-            str += tmp.getNext().toString() + " → ";
+            str += tmp.toString() + " → ";
             tmp = tmp.getNext();
         }
         str += "end";
@@ -128,22 +129,37 @@ public class Timeline {
     }
 
     public void sort(boolean rev) {
-        Event next;
-        Event toBubble = start;
+        Event ptr = start;
+        Event next = ptr.getNext();
+        boolean swapped = true;
 
         if(rev) {
-            
+            do {
+                swapped = false;
+                while(ptr.compareTo(ptr.getNext()) > 0) {
+                    swapped = true;
+                    next = ptr.getPrevious();
+                    ptr.setPrevious(next.getPrevious());
+                    next.setNext(ptr.getNext());
+                    next.setPrevious(ptr);
+                    ptr.setNext(next);
+                }
+            }
+            while(swapped);       
         }
         else {
-            //What do you do instead of the for loop
-
-                while(toBubble.compareTo(toBubble.getNext()) < -1) {
-                    next = toBubble.getNext();
-                    toBubble.setNext(next.getNext());
-                    next.setPrevious(toBubble.getPrevious());
-                    next.setNext(toBubble);
-                    toBubble.setPrevious(next);
+            do {
+                swapped = false;
+                while(ptr.compareTo(ptr.getNext()) < 0) {
+                    swapped = true;
+                    next = ptr.getNext();
+                    ptr.setNext(next.getNext());
+                    next.setPrevious(ptr.getPrevious());
+                    next.setNext(ptr);
+                    ptr.setPrevious(next);
                 }
+            }
+            while(swapped);
         }
     }
 

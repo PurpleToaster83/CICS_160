@@ -25,16 +25,16 @@ public class Event implements Comparable<Event> {
         else if(Integer.parseInt(other.getDate().substring(0, 4)) > Integer.parseInt(this.date.substring(0, 4))) {
             return 1;
         }
-        else if(Integer.parseInt(other.getDate().substring(4, 6)) < Integer.parseInt(this.date.substring(4, 6))) {
+        else if(Integer.parseInt(other.getDate().substring(5, 7)) < Integer.parseInt(this.date.substring(5, 7))) {
             return -1;
         }
-        else if(Integer.parseInt(other.getDate().substring(4, 6)) > Integer.parseInt(this.date.substring(4, 6))) {
+        else if(Integer.parseInt(other.getDate().substring(5, 7)) > Integer.parseInt(this.date.substring(5, 7))) {
             return 1;
         }
-        else if(Integer.parseInt(other.getDate().substring(6)) < Integer.parseInt(this.date.substring(6))) {
+        else if(Integer.parseInt(other.getDate().substring(8)) < Integer.parseInt(this.date.substring(8))) {
             return -1;
         }
-        else if(Integer.parseInt(other.getDate().substring(6)) > Integer.parseInt(this.date.substring(6))) {
+        else if(Integer.parseInt(other.getDate().substring(8)) > Integer.parseInt(this.date.substring(8))) {
             return 1;
         }
         return 0;
