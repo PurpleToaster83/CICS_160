@@ -52,4 +52,74 @@ public class Timeline {
         str = start + str;
         return str;
     }
+
+    public void add(Event target) {
+        add(target, false);
+    }
+
+    public void add(Event target, boolean front) {
+        if(target == null || target.getPrevious() == null || target.getNext() == null) {
+            throw new IllegalArgumentException();
+        }
+
+        if(front) {
+            start.setPrevious(target);
+            target.setNext(start);
+            start = target;
+        }
+        else {
+            end.setNext(target);
+            target.setPrevious(end);
+            end = target;
+        }
+        count++;
+    }
+
+    public void remove(Event target, boolean front) {
+        Event temp;
+
+        if(target == null) {
+            throw new IllegalArgumentException();
+        }
+
+        if(!front) {
+            temp = end;
+            while(!temp.equals(target) && temp != null) {
+                temp = temp.getPrevious();
+            }
+
+            if(temp == null) {
+                throw new java.util.NoSuchElementException();
+            }
+
+            temp.getPrevious().setNext(target.getNext());
+            temp.getNext().setPrevious(target.getPrevious());
+            target.setNext(null);
+            target.setPrevious(null);
+        }
+        else {
+            temp = start;
+            while(!temp.equals(target)) {
+                temp = temp.getNext();
+
+                if(temp == null) {
+                    throw new java.util.NoSuchElementException();
+                }
+            }
+
+            temp.getPrevious().setNext(target.getNext());
+            temp.getNext().setPrevious(target.getPrevious());
+            target.setNext(null);
+            target.setPrevious(null);
+        }
+
+        if(target.equals(start)) {
+            start = temp;
+        }
+        else if(target.equals(end)) {
+            end = temp;
+        }
+
+        count--;
+    }
 }
