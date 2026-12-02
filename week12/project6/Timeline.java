@@ -75,6 +75,10 @@ public class Timeline {
         count++;
     }
 
+    public void remove(Event target) {
+        remove(target, false);
+    }
+
     public void remove(Event target, boolean front) {
         Event temp;
 
@@ -121,5 +125,29 @@ public class Timeline {
         }
 
         count--;
+    }
+
+    public void sort(boolean rev) {
+        Event next;
+        Event toBubble = start;
+
+        if(rev) {
+            
+        }
+        else {
+            //What do you do instead of the for loop
+
+                while(toBubble.compareTo(toBubble.getNext()) < -1) {
+                    next = toBubble.getNext();
+                    toBubble.setNext(next.getNext());
+                    next.setPrevious(toBubble.getPrevious());
+                    next.setNext(toBubble);
+                    toBubble.setPrevious(next);
+                }
+        }
+    }
+
+    public void sort() {
+        sort(false);
     }
 }
