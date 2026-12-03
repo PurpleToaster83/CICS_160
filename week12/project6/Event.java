@@ -3,7 +3,7 @@ public class Event implements Comparable<Event> {
     private String description;
     private Event next;
     private Event previous;
-
+    
     public Event(String date) {
         this.date = date;
         this.description = "N/A";
@@ -45,7 +45,6 @@ public class Event implements Comparable<Event> {
     }
 
     public String toString() {
-        // need to be smarter about to string for if 2 for the month number
         return "[" + date.substring(0, 4) + "-" + date.substring(5, 7) + "-" + date.substring(8) + "]";
     }
 
@@ -76,5 +75,4 @@ public class Event implements Comparable<Event> {
     public void setPrevious(Event newPrevious) {
         this.previous = newPrevious;
     }
-
 }

@@ -135,28 +135,74 @@ public class Timeline {
 
         if(rev) {
             do {
+                ptr = start;
                 swapped = false;
-                while(ptr.compareTo(ptr.getNext()) > 0) {
-                    swapped = true;
-                    next = ptr.getPrevious();
-                    ptr.setPrevious(next.getPrevious());
-                    next.setNext(ptr.getNext());
-                    next.setPrevious(ptr);
-                    ptr.setNext(next);
+                while(ptr != null && ptr.getNext() != null) {
+                    if(ptr.compareTo(ptr.getNext()) > 0) {
+                        swapped = true;
+                        next = ptr.getNext();
+                        Event before = ptr.getPrevious();
+                        Event after = next.getNext();
+
+                        if(before == null) {
+                            start = next;
+                        }
+                        else {
+                            before.setNext(next);
+                        }
+
+                        if(after == null) {
+                            end = ptr;
+                        }
+                        else {
+                            after.setPrevious(ptr);
+                        }
+
+                        next.setPrevious(ptr);
+                        next.setNext(next);
+                        ptr.setPrevious(next);
+                        ptr.setNext(after);
+                    }
+                    else {
+                        ptr = ptr.getNext();
+                    }
                 }
             }
             while(swapped);       
         }
         else {
             do {
+                ptr = start;
                 swapped = false;
-                while(ptr.compareTo(ptr.getNext()) < 0) {
-                    swapped = true;
-                    next = ptr.getNext();
-                    ptr.setNext(next.getNext());
-                    next.setPrevious(ptr.getPrevious());
-                    next.setNext(ptr);
-                    ptr.setPrevious(next);
+                while(ptr != null && ptr.getNext() != null) {
+                    if(ptr.compareTo(ptr.getNext()) < 0) {
+                        swapped = true;
+                        next = ptr.getNext();
+                        Event before = ptr.getPrevious();
+                        Event after = next.getNext();
+
+                        if(before == null) {
+                            start = next;
+                        }
+                        else {
+                            before.setNext(next);
+                        }
+
+                        if(after == null) {
+                            end = ptr;
+                        }
+                        else {
+                            after.setPrevious(ptr);
+                        }
+
+                        next.setPrevious(before);
+                        next.setNext(ptr);
+                        ptr.setPrevious(next);
+                        ptr.setNext(after);
+                    }
+                    else {
+                        ptr = ptr.getNext();
+                    }
                 }
             }
             while(swapped);
@@ -165,5 +211,9 @@ public class Timeline {
 
     public void sort() {
         sort(false);
+    }
+
+    public void addSorted() {
+        pass
     }
 }
