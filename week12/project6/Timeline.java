@@ -213,7 +213,7 @@ public class Timeline {
         sort(false);
     }
 
-    public void addSorted() {
-        pass
+    public void addSorted(Event target, boolean rev) {
+         
     }
 }
