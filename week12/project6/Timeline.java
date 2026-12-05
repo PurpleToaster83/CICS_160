@@ -214,6 +214,46 @@ public class Timeline {
     }
 
     public void addSorted(Event target, boolean rev) {
-         
+        if(target == null || target.getNext() != null || target.getPrevious() != null) {
+            throw new IllegalArgumentException();
+        }
+
+        Event ptr;
+        if(rev) {
+            ptr = end;
+            while(target.compareTo(ptr) > 0) {
+                ptr = ptr.getPrevious();
+            }
+        }
+        else {
+            ptr = start;
+            while(target.compareTo(ptr) < 0) {
+                ptr = ptr.getNext();
+            }
+        }
+        target.setPrevious(ptr.getPrevious());
+        ptr.getPrevious().setNext(target);
+        ptr.setPrevious(target);
+        target.setNext(ptr);
+    }
+
+    public void addSorted(Event target) {
+        addSorted(target, false);
+    }
+
+    public void reverse() {
+        Event ptr = start.getNext();
+        end.setNext(ptr);
+        while(ptr.getNext() != end) {
+            Event tmp = ptr.getPrevious();
+            ptr.setPrevious(ptr.getNext());
+            ptr.setNext(tmp);
+            ptr = ptr.getNext();
+        }
+        ptr.setNext(start);
+        start.setNext(null);
+        end.setPrevious(null);
+        start = end;
+        end = ptr.getNext();
     }
 }
