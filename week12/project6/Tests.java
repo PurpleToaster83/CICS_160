@@ -28,6 +28,7 @@ public class Tests {
         // System.out.println(timeline);
         timeline.sort(false);
         System.out.println(timeline);
+        System.out.println(timeline.backwardToString());
 
     }
 }

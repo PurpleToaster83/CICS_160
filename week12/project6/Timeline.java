@@ -1,3 +1,5 @@
+import java.util.NoSuchElementException;
+
 public class Timeline {
     Event start;
     Event end;
@@ -34,6 +36,8 @@ public class Timeline {
         Event tmp = start;
 
         str += "start → ";
+
+        // loop over every events and add date with arrow
         while (tmp != null) {
             str += tmp.toString() + " → ";
             tmp = tmp.getNext();
@@ -43,170 +47,132 @@ public class Timeline {
     }
 
     public String backwardToString() {
-        String str = "";
-        Event tmp = end;
+        String str = "end → ";
 
-        while (tmp != null) {
-            str = tmp.getPrevious().toString() + " → " + str + " ";
-            tmp = tmp.getPrevious();
+        // loop over events in reverse
+        for(Event e = end; e != null; e = e.getPrevious()) {
+            str += e + " → ";
         }
-        str = start + str;
-        return str;
+        return str + "start";
+    }
+
+    public void add(Event target, boolean front) {
+        if(!isValid(target)) {
+            throw new IllegalArgumentException();
+        }
+
+        if(front) { // insert at the begining
+            insertBetween(null, target, start);
+        }
+        else { // insert at the end
+            insertBetween(end, target, null);
+        }
     }
 
     public void add(Event target) {
         add(target, false);
     }
 
-    public void add(Event target, boolean front) {
-        if(target == null || target.getPrevious() != null || target.getNext() != null) {
+    public void remove(Event target, boolean front) {
+        Event current;
+        Event before;
+        Event after;
+
+        if(target == null) {
             throw new IllegalArgumentException();
         }
 
-        if(front) {
-            start.setPrevious(target);
-            target.setNext(start);
-            start = target;
+        // start at the begining or end depending on front
+        current = front ? start : end;
+
+        // loop over events and either move backwards or forwards
+        while(current != null && !current.equals(target)) {
+            current = front ? current.getNext() : current.getPrevious();
+        }
+        if(current == null) {
+            throw new NoSuchElementException();
+        }
+
+        // store the next and previous events
+        before = current.getPrevious();
+        after = current.getNext();
+
+
+        // swap the previous/next for surronding events
+        if(before == null) {
+            start = after;
         }
         else {
-            end.setNext(target);
-            target.setPrevious(end);
-            end = target;
+            before.setNext(after);
         }
-        count++;
+        if(after == null) {
+            end = before;
+        }
+        else {
+            after.setPrevious(before);
+        }
+        
+        // remove the references to the removed node
+        current.setNext(null);
+        current.setPrevious(null);
+        count--;
     }
 
     public void remove(Event target) {
         remove(target, false);
     }
 
-    public void remove(Event target, boolean front) {
-        Event temp;
-
-        if(target == null) {
-            throw new IllegalArgumentException();
-        }
-
-        if(!front) {
-            temp = end;
-            while(!temp.equals(target) && temp != null) {
-                temp = temp.getPrevious();
-            }
-
-            if(temp == null) {
-                throw new java.util.NoSuchElementException();
-            }
-
-            temp.getPrevious().setNext(target.getNext());
-            temp.getNext().setPrevious(target.getPrevious());
-            target.setNext(null);
-            target.setPrevious(null);
-        }
-        else {
-            temp = start;
-            while(!temp.equals(target)) {
-                temp = temp.getNext();
-
-                if(temp == null) {
-                    throw new java.util.NoSuchElementException();
-                }
-            }
-
-            temp.getPrevious().setNext(target.getNext());
-            temp.getNext().setPrevious(target.getPrevious());
-            target.setNext(null);
-            target.setPrevious(null);
-        }
-
-        if(target.equals(start)) {
-            start = temp;
-        }
-        else if(target.equals(end)) {
-            end = temp;
-        }
-
-        count--;
-    }
-
     public void sort(boolean rev) {
-        Event ptr = start;
-        Event next = ptr.getNext();
-        boolean swapped = true;
+        int c;
+        Event next;
+        Event before;
+        Event after;
+        boolean swapped;
+        Event ptr;
 
-        if(rev) {
-            do {
-                ptr = start;
-                swapped = false;
-                while(ptr != null && ptr.getNext() != null) {
-                    if(ptr.compareTo(ptr.getNext()) > 0) {
-                        swapped = true;
-                        next = ptr.getNext();
-                        Event before = ptr.getPrevious();
-                        Event after = next.getNext();
+        do {
+            ptr = start;
+            swapped = false;
 
-                        if(before == null) {
-                            start = next;
-                        }
-                        else {
-                            before.setNext(next);
-                        }
+            // loop over events
+            while(ptr != null && ptr.getNext() != null) {
 
-                        if(after == null) {
-                            end = ptr;
-                        }
-                        else {
-                            after.setPrevious(ptr);
-                        }
+                // swap node based on a appropriate comparison
+                c = ptr.compareTo(ptr.getNext());
+                if(rev ? c < 0 : c > 0) {
+                    swapped = true;
 
-                        next.setPrevious(ptr);
-                        next.setNext(next);
-                        ptr.setPrevious(next);
-                        ptr.setNext(after);
+                    // set before and after variables and move event forward
+                    next = ptr.getNext();
+                    before = ptr.getPrevious();
+                    after = next.getNext();
+
+                    // set terminal event variables
+                    if(before == null) {
+                        start = next;
                     }
                     else {
-                        ptr = ptr.getNext();
+                        before.setNext(next);
                     }
-                }
-            }
-            while(swapped);       
-        }
-        else {
-            do {
-                ptr = start;
-                swapped = false;
-                while(ptr != null && ptr.getNext() != null) {
-                    if(ptr.compareTo(ptr.getNext()) < 0) {
-                        swapped = true;
-                        next = ptr.getNext();
-                        Event before = ptr.getPrevious();
-                        Event after = next.getNext();
-
-                        if(before == null) {
-                            start = next;
-                        }
-                        else {
-                            before.setNext(next);
-                        }
-
-                        if(after == null) {
-                            end = ptr;
-                        }
-                        else {
-                            after.setPrevious(ptr);
-                        }
-
-                        next.setPrevious(before);
-                        next.setNext(ptr);
-                        ptr.setPrevious(next);
-                        ptr.setNext(after);
+                    if(after == null) {
+                        end = ptr;
                     }
                     else {
-                        ptr = ptr.getNext();
+                        after.setPrevious(ptr);
                     }
+
+                    // swap events
+                    next.setPrevious(before);
+                    next.setNext(ptr);
+                    ptr.setPrevious(next);
+                    ptr.setNext(after);
+                }
+                else {
+                    ptr = ptr.getNext();
                 }
             }
-            while(swapped);
         }
+        while(swapped);
     }
 
     public void sort() {
@@ -214,27 +180,19 @@ public class Timeline {
     }
 
     public void addSorted(Event target, boolean rev) {
-        if(target == null || target.getNext() != null || target.getPrevious() != null) {
+        if(!isValid(target)) {
             throw new IllegalArgumentException();
         }
 
-        Event ptr;
-        if(rev) {
-            ptr = end;
-            while(target.compareTo(ptr) > 0) {
-                ptr = ptr.getPrevious();
-            }
+        Event after = start;
+        // loop over until find later event
+        while(after != null && (rev ? target.compareTo(after) <= 0 : target.compareTo(after) >= 0)) {
+            after = after.getNext();
         }
-        else {
-            ptr = start;
-            while(target.compareTo(ptr) < 0) {
-                ptr = ptr.getNext();
-            }
-        }
-        target.setPrevious(ptr.getPrevious());
-        ptr.getPrevious().setNext(target);
-        ptr.setPrevious(target);
-        target.setNext(ptr);
+
+        // swap events around
+        Event before = (after != null) ? after.getPrevious() : end;
+        insertBetween(before, target, after);
     }
 
     public void addSorted(Event target) {
@@ -242,18 +200,51 @@ public class Timeline {
     }
 
     public void reverse() {
-        Event ptr = start.getNext();
-        end.setNext(ptr);
-        while(ptr.getNext() != end) {
-            Event tmp = ptr.getPrevious();
-            ptr.setPrevious(ptr.getNext());
-            ptr.setNext(tmp);
-            ptr = ptr.getNext();
+        Event ptr = start;
+        Event tmp;
+
+        // loop over events
+        while(ptr != null) {
+
+            // swap previous and next pointers to be the other way
+            tmp = ptr.getNext();
+            ptr.setNext(ptr.getPrevious());
+            ptr.setPrevious(tmp);
+            ptr = tmp;
         }
-        ptr.setNext(start);
-        start.setNext(null);
-        end.setPrevious(null);
+
+        // swap start and end
+        tmp = start;
         start = end;
-        end = ptr.getNext();
+        end = tmp;
     }
+
+    private void insertBetween(Event before, Event target, Event after) {
+        target.setPrevious(before);
+        target.setNext(after);
+
+        // a helper function to set before and after
+        if(before == null) {
+            start = target;
+        }
+        else {
+            before.setNext(target);
+        }
+        if(after == null) {
+            end = target;
+        }
+        else {
+            after.setPrevious(target);
+        }
+        count++;
+    }
+
+    private boolean isValid(Event target) {
+        // a helper function to check null conditions
+        if(target == null || target.getPrevious() != null || target.getNext() != null) {
+            return false;
+        }
+        return true;
+    }
+
 }

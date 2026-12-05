@@ -6,46 +6,24 @@ public class Event implements Comparable<Event> {
     
     public Event(String date) {
         this.date = date;
-        this.description = "N/A";
-        this.next = null;
-        this.previous = null;
+        this.description = "NA";
     }
 
     public Event(String date, String description) {
         this.date = date;
         this.description = description;
-        this.next = null;
-        this.previous = null;
     }
 
     public int compareTo(Event other) {
-        if(Integer.parseInt(other.getDate().substring(0, 4)) < Integer.parseInt(this.date.substring(0, 4))) {
-            return -1;
-        }
-        else if(Integer.parseInt(other.getDate().substring(0, 4)) > Integer.parseInt(this.date.substring(0, 4))) {
-            return 1;
-        }
-        else if(Integer.parseInt(other.getDate().substring(5, 7)) < Integer.parseInt(this.date.substring(5, 7))) {
-            return -1;
-        }
-        else if(Integer.parseInt(other.getDate().substring(5, 7)) > Integer.parseInt(this.date.substring(5, 7))) {
-            return 1;
-        }
-        else if(Integer.parseInt(other.getDate().substring(8)) < Integer.parseInt(this.date.substring(8))) {
-            return -1;
-        }
-        else if(Integer.parseInt(other.getDate().substring(8)) > Integer.parseInt(this.date.substring(8))) {
-            return 1;
-        }
-        return 0;
+        return this.date.compareTo(other.getDate());
     }
 
     public boolean equals(Object o) {
-        return (o instanceof Event && this instanceof Event && ((Event)o).getDate().equals(this.date)) ? true : false;
+        return o instanceof Event && ((Event) o).date.equals(date);
     }
 
     public String toString() {
-        return "[" + date.substring(0, 4) + "-" + date.substring(5, 7) + "-" + date.substring(8) + "]";
+        return "[" + date + "]";
     }
 
     public String getDate() {
