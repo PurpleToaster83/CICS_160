@@ -37,7 +37,3 @@ class MoveableEntity(GameObject.GameObject):
         pressedKeys = pygame.key.get_pressed()
         if pressedKeys[ord(self.move_key)]:
             self.move()
-        for event in pygame.event.get():
-            if (event.type == pygame.QUIT):
-                return False
-        return True
