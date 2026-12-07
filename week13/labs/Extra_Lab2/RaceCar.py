@@ -2,7 +2,7 @@ import Vehicle
 
 class RaceCar(Vehicle.Vehicle):
     def __init__(self, image, color=(0,0,0), width=100, height=75, locx=0, locy=0):
-        super().__init__(self, image, color, width, height, locx, locy)
+        super().__init__(image, color, width, height, locx, locy)
 
     def move(self):
         self.x += 5 * self.speed
