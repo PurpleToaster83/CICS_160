@@ -2,12 +2,12 @@ import pygame
 
 class Vehicle(pygame.sprite.Sprite):
     def __init__(self, image, color=(0,0,0), width=100, height=75, locx=0, locy=0):
-        self.image            = pygame.image.load(image)
-        self.width            = width
-        self.height           = height
-        self.x                = locx
-        self.y                = locy
-        self.speed            = 1
+        self.image = pygame.image.load(image)
+        self.width = width
+        self.height = height
+        self.x = locx
+        self.y = locy
+        self.speed = 1
 
 
     def getImage(self):

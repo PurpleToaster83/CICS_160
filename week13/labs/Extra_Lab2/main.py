@@ -21,7 +21,5 @@ def main():
             if (event.type == pygame.QUIT):
                 keepRunning = False
 
-
-
 if __name__ == "__main__":
     main()
