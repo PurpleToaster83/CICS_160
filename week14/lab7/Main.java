@@ -42,11 +42,20 @@ public class Main {
 
       // ACTIVITY 2: THE UNDO COMMAND (LIFO) TESTS
       System.out.println("---Testing Undo Stack---");
+
       /*TODO Instantiate a Stack of Media objects here
         TODO add 3 NEW files to the library. 
               Every time you add a file to the 'library' ArrayList, push it onto your stack!
         TODO Test the logic to "Undo" the last addition */
+        ActionHistory test = new ActionHistory();
+        test.recordAdd(v1);
+        test.recordAdd(v2);
+        test.recordAdd(v3);
+        test.recordAdd(a1);
+        test.recordAdd(a2);
 
+        System.out.println(test.undoLastAdd(library));
+        System.out.println(test.undoLastAdd(library));
 
       System.out.println("\n");
 
